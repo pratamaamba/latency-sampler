@@ -8,3 +8,11 @@ export function normalize(samples) {
   });
 }
 
+export function summarize(samples) {
+  const values = normalize(samples);
+  const sorted = values.map(x => x.ms).sort((a,b)=>a-b);
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length ? (sorted.length % 2 ? sorted[mid] : (sorted[mid-1] + sorted[mid]) / 2) : null;
+  return { samples: values.length, completed: values.filter(x=>x.ok).length, medianMs: median };
+}
+
