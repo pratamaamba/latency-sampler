@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 
 export function normalize(samples) {
@@ -16,3 +17,6 @@ export function summarize(samples) {
   return { samples: values.length, completed: values.filter(x=>x.ok).length, medianMs: median };
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify(summarize(JSON.parse(readFileSync(process.argv[2], 'utf8'))), null, 2));
+}
